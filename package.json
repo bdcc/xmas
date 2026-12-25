@@ -1,0 +1,17 @@
+{
+  "name": "christmas-light-pegs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:site": "node build.mjs --site",
+    "party": "node build.mjs && node party.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/pacifico": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.188.0"
+  }
+}

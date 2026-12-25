@@ -1,0 +1,16 @@
+{
+  "name": "light-pegs-relay",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8790 --var ALLOWED_ORIGIN:http://localhost:8000",
+    "deploy": "wrangler deploy",
+    "take-down": "wrangler delete"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

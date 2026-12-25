@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Light Pegs</title>
+<!--META-->
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="stage" tabindex="0" aria-label="Peg board. In Create, use arrow keys to move and Space to place or remove a peg."></main>
+<button id="reset-view" class="float">Reset view</button>
+<p id="credit" hidden></p>
+<div id="join" hidden>
+  <p>Draw on your phone</p>
+  <canvas id="join-qr" role="img" aria-label="QR code that opens the drawing page"></canvas>
+  <p id="join-name"></p>
+  <p id="join-address"></p>
+  <p id="join-note"></p>
+</div>
+<button id="make" class="primary" hidden>Make your own</button>
+<dialog id="share-box" aria-labelledby="share-title">
+  <form method="dialog">
+    <h2 id="share-title">Share this board</h2>
+    <label>Your name (optional) <input id="share-name" maxlength="24" autocomplete="given-name"></label>
+    <div id="share-buttons">
+      <button type="button" id="share-send" class="primary" hidden>Send link</button>
+      <button type="button" id="share-copy" class="primary">Copy link</button>
+      <button type="button" id="share-image">Save image</button>
+    </div>
+    <input id="share-link" readonly hidden aria-label="Link to copy">
+    <p class="hint" id="share-note" role="status"></p>
+    <button id="share-close">Close</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Light Pegs</h1>
+    <button id="share" class="primary">Share</button>
+    <button id="saver">Screen saver</button>
+  </header>
+
+  <div class="board-row">
+    <label>Pegs <select id="size"></select></label>
+    <fieldset class="seg" id="layout"><legend class="sr">Grid layout</legend>
+      <label><input type="radio" name="layout" value="square"><span>Square</span></label>
+      <label><input type="radio" name="layout" value="hex"><span>Hex</span></label>
+    </fieldset>
+  </div>
+
+  <div role="tablist" class="tabs">
+    <button role="tab" id="tab-watch" aria-controls="watch">Show</button>
+    <button role="tab" id="tab-create" aria-controls="create">Create</button>
+    <button role="tab" id="tab-scenes" aria-controls="scenes">Scenes</button>
+    <button role="tab" id="tab-lights" aria-controls="lights">Lights</button>
+  </div>
+
+  <section role="tabpanel" id="watch" aria-labelledby="tab-watch">
+    <div class="row">
+      <button id="play" class="primary"></button>
+      <button id="edit-copy">Edit a copy</button>
+      <button id="remove-drawing" hidden>Remove drawing</button>
+      <button id="party" hidden></button>
+      <button id="join-toggle" hidden></button>
+    </div>
+    <ol id="slides"></ol>
+    <label class="slider">Seconds per slide <output></output><input type="range" id="seconds" min="3" max="60" step="1"></label>
+    <label>Start screen saver when idle
+      <select id="idle"><option value="0">Off</option><option value="1">After 1 minute</option><option value="3">After 3 minutes</option><option value="10">After 10 minutes</option></select>
+    </label>
+  </section>
+
+  <section role="tabpanel" id="create" aria-labelledby="tab-create">
+    <div class="tools" id="tools" role="radiogroup" aria-label="Tool"></div>
+    <p class="hint" id="tool-hint"></p>
+    <div class="swatches" id="colors" role="radiogroup" aria-label="Peg color"></div>
+    <div id="text-panel">
+      <label>Words <textarea id="text" rows="2" maxlength="80" placeholder="Merry Xmas"></textarea></label>
+      <label class="slider">Letter size <output></output><input type="range" id="text-size" min="8" max="60" step="1"></label>
+      <p class="hint" id="text-note"></p>
+      <p class="label">Stitch color</p>
+      <div class="swatches" id="stitches" role="radiogroup" aria-label="Stitch color"></div>
+      <div class="row"><button id="text-place" class="primary">Place words</button><button id="text-center">Center</button></div>
+    </div>
+    <div class="row">
+      <button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear board</button>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="scenes" aria-labelledby="tab-scenes">
+    <label>Name <input id="scene-name" maxlength="60"></label>
+    <div class="row"><button id="save" class="primary">Save</button><button id="save-new">Save as new</button><button id="new">New</button></div>
+    <ul id="library"></ul>
+    <div class="row"><button id="export-all">Export all</button><button id="import">Import file</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </section>
+
+  <section role="tabpanel" id="lights" aria-labelledby="tab-lights">
+    <p class="hint" id="look-target"></p>
+    <label>Color cycle <select id="effect"></select></label>
+    <label class="slider">Cycle speed <output></output><input type="range" id="speed" min="0.25" max="3" step="0.25"></label>
+    <p class="label">Peg colors</p>
+    <div class="pickers" id="pickers"></div>
+    <button id="reset-colors">Reset colors</button>
+    <label>Peg style <select id="peg-style"></select></label>
+    <label class="slider">Peg glow <output></output><input type="range" id="glow" min="0.2" max="2" step="0.05"></label>
+    <label class="slider">Room light <output></output><input type="range" id="room" min="0" max="1" step="0.05"></label>
+  </section>
+</aside>
+<script type="module">/*JS*/</script>
+</body>
+</html>
